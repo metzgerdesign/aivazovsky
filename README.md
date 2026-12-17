@@ -18,7 +18,9 @@ GitHub Pages, through `.github/workflows/pages.yml`: every push to `main` publis
 The canonical and Open Graph URLs in `index.html` assume https://metzgerdesign.github.io/aivazovsky/. Change them if the address changes.
 
 ## Next
-- [ ] Polish the phone layout, keyboard use and loading speed.
+- [x] Polish the phone layout.
+- [x] Polish keyboard use.
+- [ ] Polish loading speed.
 - [ ] Move inline styles into classes.
 - [ ] New pages: rooms, painting detail, biography.
 

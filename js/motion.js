@@ -65,11 +65,16 @@ this.sTarget = Math.max(0, Math.min(max, this.sTarget + d));
 if (!this.sAnim) { this.sAnim = true; this.sRaf = requestAnimationFrame(this.sStep); }
 };
 this.onNative = () => { if (!this.sAnim) this.sTarget = window.scrollY || 0; };
+/* A key press or a focus jump scrolls natively: end the glide, or it would pull the page back */
+this.endGlide = () => { if (this.sAnim) { cancelAnimationFrame(this.sRaf); this.sAnim = false; } };
+window.addEventListener('keydown', this.endGlide, true);
+window.addEventListener('focusin', this.endGlide);
 window.addEventListener('wheel', this.onWheel, { passive: false });
 window.addEventListener('scroll', this.onNative, { passive: true });
 }
 stopSmooth() {
 if (!this.smoothOn) return; this.smoothOn = false;
+window.removeEventListener('keydown', this.endGlide, true); window.removeEventListener('focusin', this.endGlide);
 window.removeEventListener('wheel', this.onWheel); window.removeEventListener('scroll', this.onNative);
 if (this.sRaf) cancelAnimationFrame(this.sRaf); this.sAnim = false;
 }

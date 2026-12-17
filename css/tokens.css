@@ -11,6 +11,7 @@
   --teal-label:#2e6b70;   /* small labels */
   --accent:#48abb0;       /* full stop after headings, harpoons */
   --line:#cfe2dd;         /* rules in the events list */
+  --focus:var(--teal-deep); /* keyboard focus ring; --mist on teal, set in base.css */
   /* gradients */
   --grad-deep:linear-gradient(165deg,#7aa39b 0%,#447376 50%,#1f525e 100%);
   --grad-ticket:linear-gradient(165deg,#37636a 0%,#2e5d66 50%,#1f525e 100%); /* highlighted ticket: darker start so small text passes 4.5:1 */

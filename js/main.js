@@ -19,6 +19,7 @@ function initDemoLinks() {
   const dialog = document.getElementById('demo-dialog');
   if (!dialog || !dialog.showModal) return;
   document.querySelectorAll('[data-demo]').forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (e) => { e.preventDefault(); dialog.showModal(); });
   });
   /* A click beside the card closes it. The press must start there too, so dragging a text selection outwards doesn't. */
@@ -26,6 +27,20 @@ function initDemoLinks() {
   let pressedBeside = false;
   dialog.addEventListener('pointerdown', (e) => { pressedBeside = isBeside(e); });
   dialog.addEventListener('click', (e) => { if (pressedBeside && isBeside(e)) dialog.close(); });
+}
+
+/* Browsers leave a focused element alone if any part of it shows. When the Tab key lands on one that is cut off by the
+   window's edge, bring it fully into view. */
+function initFocusScroll() {
+  const EDGE_PX = 24; // room for the focus ring
+  let tabbing = false;
+  document.addEventListener('keydown', (e) => { tabbing = e.key === 'Tab'; }, true);
+  document.addEventListener('pointerdown', () => { tabbing = false; }, true);
+  document.addEventListener('focusin', (e) => {
+    if (!tabbing || e.target.closest('dialog, .skip')) return;
+    const r = e.target.getBoundingClientRect();
+    if (r.top < EDGE_PX || r.bottom > window.innerHeight - EDGE_PX) e.target.scrollIntoView({ block: 'center' });
+  });
 }
 
 const clampUnit = (n) => Math.max(-1, Math.min(1, n));
@@ -119,6 +134,7 @@ function initButtons() {
 initButtons();
 initCardTilt();
 initDemoLinks();
+initFocusScroll();
 initNewsletter();
 initWater();
 new LandingMotion().start();

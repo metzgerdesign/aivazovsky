@@ -31,5 +31,7 @@ Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u
 - **Footer:** `--grad-footer` with the same underwater light as the teal panels. Title and links on top; painting credit on the left below, concept note to its right under the links. One column on phones.
 - **Demo popup:** white, square corners, 720u wide with 136u top, 160u side and 104u bottom padding (48/40/32px on phones), over a teal veil; text aligned left, sitting slightly below the middle. Turns to face the pointer anywhere in the window, up to 2° at the window edges. Closes with its button, Escape or a click beside it. It rises from the bottom leaning back, lands flat, and drops back the same way when closed.
 
+- **Keyboard focus:** a 2px ring in `--focus`, dark teal on light backgrounds and `--mist` on teal. On ticket cards it goes around the whole card. A “Skip to content” button appears at the top left on the first Tab.
+
 ## Motion
 Slow and tidal: long soft easing, no bounce. Hero elements land from above on load; sections rise in as they enter; panels land flat mid-screen and lift as they leave; teal blocks carry moving underwater light, with a faint rippling water surface along the top edge of the panels and footer. All motion is off under reduced-motion.
