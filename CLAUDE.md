@@ -14,6 +14,7 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `css/button.css` — the CTA button (`.btn`): look, hover growth, underwater light and pointer displacement.
 - `css/motion.css` — hero entrance, scroll reveals, hover details.
 - `js/motion.js` — scroll-linked effects (parallax, painting drift, panel lift/tilt, smooth wheel scroll).
+- `js/water.js` — the rippling water surface along the top edge of the teal panels and footer (WebGL, `.uw-surf`); `SPEED` and `STRENGTH` at the top.
 - `js/main.js` — entry point: pointer response of buttons, ticket cards and the demo popup, demo notice (`[data-demo]` links open `#demo-dialog`; a click beside it closes it), demo newsletter form, starts the motion.
 - `.github/workflows/pages.yml` — publishes the site files to GitHub Pages on push to `main`. New top-level pages or folders must be added to its copy step.
 - `assets/images/` — paintings and logo.
