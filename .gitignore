@@ -5,3 +5,6 @@ Thumbs.db
 !.vscode/extensions.json
 *.log
 .env
+
+# Old logo, kept locally only: source and licence unknown
+design/wave-logo-original.png
