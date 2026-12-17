@@ -18,7 +18,6 @@ GitHub Pages, through `.github/workflows/pages.yml`: every push to `main` publis
 The canonical and Open Graph URLs in `index.html` assume https://metzgerdesign.github.io/aivazovsky/. Change them if the address changes.
 
 ## Next
-- [ ] Replace the logo with a vector or high-res version (`assets/images/wave-logo.png`).
 - [ ] Polish the phone layout, keyboard use and loading speed.
 - [ ] Move inline styles into classes.
 - [ ] New pages: rooms, painting detail, biography.
