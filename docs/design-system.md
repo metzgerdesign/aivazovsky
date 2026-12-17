@@ -17,7 +17,7 @@
 | `--accent` | #48abb0 | Heading full stops, harpoon icons, focus rings |
 | `--line` | #cfe2dd | Rules |
 
-Gradients: `--grad-deep` (165°, #7aa39b → #447376 → #1f525e) for the teal blocks and the selected ticket; `--grad-button` (90°, #7fa89d → #174c59) for buttons.
+Gradients: `--grad-deep` (165°, #7aa39b → #447376 → #1f525e) for the teal blocks; `--grad-ticket` (165°, #37636a → #2e5d66 → #1f525e) for the selected ticket, darker so its small text stays readable; `--grad-button` (90°, #7fa89d → #174c59) for buttons.
 
 ## Type
 Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u/60u; card titles 22–26u; body 17u/24.4u; labels 14u/20u with 1u letter spacing.
@@ -26,7 +26,7 @@ Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u
 - **Button:** 54u tall, 12u radius, `--grad-button`, white bold 17u.
 - **Harpoon link:** bold text + 32×14u teal harpoon SVG; the harpoon nudges right on hover.
 - **Room card:** white, 4:3 painting on top, label / title / text below; lifts and zooms on hover.
-- **Ticket card:** white, square corners; selected = `--grad-deep` with light text and a harpoon “Buy ticket” link.
+- **Ticket card:** white, square corners; selected = `--grad-ticket` with light text and a harpoon “Buy ticket” link.
 
 ## Motion
 Slow and tidal: long soft easing, no bounce. Hero elements land from above on load; sections rise in as they enter; panels land flat mid-screen and lift as they leave; teal blocks carry moving underwater light. All motion is off under reduced-motion.

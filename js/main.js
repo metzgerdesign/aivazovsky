@@ -1,16 +1,29 @@
 import { LandingMotion } from './motion.js';
 
-/* Ticket cards: one selected at a time; the selected card shows its "Buy ticket" link. */
+/* Ticket cards: one selected at a time; the selected card shows its "Buy ticket" link.
+   Keyboard works like native radio buttons: Tab reaches the selected card, arrow keys move and select. */
 function initTickets() {
   const cards = Array.from(document.querySelectorAll('.tier'));
-  cards.forEach((card) => {
-    const btn = card.querySelector('.tierbtn');
-    btn.addEventListener('click', () => {
-      cards.forEach((c) => {
-        const on = c === card;
-        c.classList.toggle('tier-on', on);
-        c.querySelector('.tierbtn').setAttribute('aria-checked', on ? 'true' : 'false');
-      });
+  const buttons = cards.map((card) => card.querySelector('.tierbtn'));
+  const select = (index) => {
+    cards.forEach((card, i) => {
+      const on = i === index;
+      card.classList.toggle('tier-on', on);
+      buttons[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      buttons[i].tabIndex = on ? 0 : -1;
+    });
+  };
+  const steps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  buttons.forEach((btn, i) => {
+    btn.tabIndex = btn.getAttribute('aria-checked') === 'true' ? 0 : -1;
+    btn.addEventListener('click', () => select(i));
+    btn.addEventListener('keydown', (e) => {
+      const step = steps[e.key];
+      if (!step || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const next = (i + step + buttons.length) % buttons.length;
+      select(next);
+      buttons[next].focus();
     });
   });
 }

@@ -17,8 +17,9 @@ a:hover{color:#184c59}
 .s2r{display:grid;grid-template-columns:minmax(0,747fr) minmax(0,628fr)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.g2-even{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tier{position:relative;background:var(--white);color:var(--ink)}
-.tier-on{background:var(--grad-deep);color:var(--mist)}
+.tier-on{background:var(--grad-ticket);color:var(--mist)}
 .tier .buy{display:none}
 .tier-on .buy{display:inline-flex}
 
@@ -37,7 +38,7 @@ a:hover{color:#184c59}
 .nav a{background-position:left bottom !important;background-size:0 1px !important}
 .nav a:hover{background-size:100% 1px !important}
 #top{--u:1px !important}
-.hero,.s2,.s2r,.g3,.g2{grid-template-columns:minmax(0,1fr)}
+.hero,.s2,.s2r,.g3,.g2,.g2-even{grid-template-columns:minmax(0,1fr)}
 .navcol{padding:24px 24px 0 !important}
 .nav{writing-mode:horizontal-tb;transform:none;flex-direction:row;flex-wrap:wrap;gap:24px !important;padding:0 !important}
 .herotext{padding:32px 24px 48px !important}
