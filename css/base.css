@@ -1,0 +1,49 @@
+/* Base & layout
+   Page basics, grid layouts, ticket cards and the phone layout (≤860px). Sizes in markup use var(--u), see tokens.css. */
+
+body{margin:0;background:#ffffff;overflow-x:hidden}
+#top{overflow-x:clip}
+html{scroll-behavior:smooth}
+a{color:#2a2a2a}
+a:hover{color:#184c59}
+.hero{display:grid;grid-template-columns:minmax(0,182fr) minmax(0,449fr) minmax(0,744fr)}
+.nav{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse}
+.nav a,.lnk{text-decoration:none}
+.nav a{color:#2a2a2a}
+.nav a:hover,.lnk:hover{color:#48abb0 !important}
+.btn:hover,.tier:hover{filter:brightness(1.08)}
+.btn:focus-visible,.nav a:focus-visible,.tierbtn:focus-visible,.lnk:focus-visible{outline:2px solid #48abb0;outline-offset:4px}
+.s2{display:grid;grid-template-columns:minmax(0,628fr) minmax(0,747fr)}
+.s2r{display:grid;grid-template-columns:minmax(0,747fr) minmax(0,628fr)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.tier{position:relative;background:var(--white);color:var(--ink)}
+.tier-on{background:var(--grad-deep);color:var(--mist)}
+.tier .buy{display:none}
+.tier-on .buy{display:inline-flex}
+
+/* Concept notices: this is a portfolio piece, nothing is sold or collected */
+.demo-note{margin:0;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));color:var(--teal-label)}
+.concept-note{margin:calc(8 * var(--u)) 0 0;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));color:var(--mist)}
+.demo-dialog{box-sizing:border-box;width:min(calc(480 * var(--u)),calc(100vw - 48px));padding:calc(40 * var(--u));border:0;background:var(--white);color:var(--ink)}
+.demo-dialog::backdrop{background:rgba(24,76,89,.6)}
+.demo-dialog h2{margin:0;font-size:calc(36 * var(--u));line-height:calc(40 * var(--u))}
+.demo-dialog .stop{color:var(--accent)}
+.demo-dialog p{margin:calc(20 * var(--u)) 0 calc(32 * var(--u));font-size:calc(17 * var(--u));line-height:calc(24.4 * var(--u))}
+.demo-dialog .btn{height:calc(54 * var(--u));padding:0 calc(28 * var(--u));border:0;border-radius:calc(12 * var(--u));background:var(--grad-button);color:var(--white);font:700 calc(17 * var(--u)) var(--font-serif);cursor:pointer}
+
+/* Phone layout: --u falls back to 1px and grids stack */
+@media (max-width:860px){
+.nav a{background-position:left bottom !important;background-size:0 1px !important}
+.nav a:hover{background-size:100% 1px !important}
+#top{--u:1px !important}
+.hero,.s2,.s2r,.g3,.g2{grid-template-columns:minmax(0,1fr)}
+.navcol{padding:24px 24px 0 !important}
+.nav{writing-mode:horizontal-tb;transform:none;flex-direction:row;flex-wrap:wrap;gap:24px !important;padding:0 !important}
+.herotext{padding:32px 24px 48px !important}
+.band{display:none}
+.s2text,.sec{padding:56px 24px 72px !important}
+.s2imgs{padding:24px !important}
+.collage{aspect-ratio:auto !important;display:flex;flex-direction:column;gap:16px;padding:24px}
+.collage>*{position:static !important;width:100% !important;height:auto !important}
+}

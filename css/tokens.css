@@ -1,0 +1,20 @@
+/* Design tokens
+   Single source for colours, gradients, type and the scale unit. The layout is drawn on a 1375px grid; --u = 1/1375 of the page width, so every size scales with the viewport (min 0.75px, 1px on phones). */
+
+:root{
+  /* colour */
+  --ink:#2a2a2a;          /* body text */
+  --white:#ffffff;
+  --mist:#eff3f3;         /* light text on teal, section tint */
+  --mint:#edf9f5;         /* hero panel, calendar hours */
+  --teal-deep:#184c59;    /* image wells, headings */
+  --teal-dark:#20545f;    /* footer */
+  --teal-label:#2e6b70;   /* small labels */
+  --accent:#48abb0;       /* full stop after headings, harpoons */
+  --line:#cfe2dd;         /* rules in the calendar */
+  /* gradients */
+  --grad-deep:linear-gradient(165deg,#7aa39b 0%,#447376 50%,#1f525e 100%);
+  --grad-button:linear-gradient(90deg,#7fa89d 0%,#174c59 100%);
+  /* type */
+  --font-serif:Gelasio,Georgia,'Times New Roman',serif;
+}
