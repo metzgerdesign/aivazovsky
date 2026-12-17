@@ -20,7 +20,7 @@ The canonical and Open Graph URLs in `index.html` assume https://metzgerdesign.g
 ## Next
 - [x] Polish the phone layout.
 - [x] Polish keyboard use.
-- [ ] Polish loading speed.
+- [x] Polish loading speed.
 - [ ] Move inline styles into classes.
 - [ ] New pages: rooms, painting detail, biography.
 

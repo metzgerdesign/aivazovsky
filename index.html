@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#184c59">
 <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="preload" href="assets/fonts/gelasio-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/underwater.css">
 <link rel="stylesheet" href="css/button.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="modulepreload" href="js/motion.js">
+<link rel="modulepreload" href="js/water.js">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -38,22 +38,22 @@
 </nav>
 </div>
 <div class="herotext" id="content" data-px="0.09" data-anchor="top" style="padding: calc(64 * var(--u)) calc(24 * var(--u)) calc(64 * var(--u)) 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center">
-<img class="in-land" src="assets/images/wave-logo-400.webp" srcset="assets/images/wave-logo-200.webp 200w, assets/images/wave-logo-400.webp 400w" sizes="(max-width: 860px) 100px, 7.3vw" alt="Aivazovsky exhibition logo: a cresting wave" style="animation-delay: .6s; width: calc(100 * var(--u)); height: calc(87 * var(--u)); object-fit: contain; display: block">
+<img class="in-land" src="assets/images/wave-logo-400.webp" srcset="assets/images/wave-logo-200.webp 200w, assets/images/wave-logo-300.webp 300w, assets/images/wave-logo-400.webp 400w" sizes="(max-width: 860px) 100px, 7.3vw" alt="Aivazovsky exhibition logo: a cresting wave" style="animation-delay: .6s; width: calc(100 * var(--u)); height: calc(87 * var(--u)); object-fit: contain; display: block">
 <h1 class="in-land" style="animation-delay: .72s; margin: calc(50 * var(--u)) 0 0; font-size: calc(40 * max(0.75px, calc(100cqw / 1375))); line-height: calc(40 * var(--u)); font-weight: 700; color: #2a2a2a; letter-spacing: calc(-0.2 * var(--u))">Aivaz<span style="letter-spacing: -0.200145px">ovsky</span><span style="letter-spacing: -0.200145px; color: rgb(72, 171, 176)">.<br></span><span style="letter-spacing: -0.200145px">Rollin’ in</span>&nbsp;the deep<span style="color: #48abb0">.</span></h1>
 <p class="in-land" style="animation-delay: .86s; --z: 120px; margin: calc(25 * var(--u)) 0 0; max-width: calc(375 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(24.4 * var(--u)); color: #2a2a2a">Discover a spectacular collection of masterpieces by the world’s greatest marine artist. From serene, sunlit bays to fierce, dramatic storms, Aivazovsky’s legendary ability to capture light and water will leave you spellbound.</p>
 <a class="btn in-land" href="#tickets" style="animation-delay: 1s; --z: 140px; margin-top: calc(50 * var(--u))"><span class="btn-bg" aria-hidden="true"><span class="uw"><span class="uw-rays"></span><span class="uw-rays uw-rays2"></span><span class="uw-caus"></span><span class="uw-snow"></span><span class="uw-snow uw-snow2"></span></span></span><span class="btn-label">Buy ticket</span></a>
 </div>
 <div style="position: relative; aspect-ratio: 744 / 723; width: 100%">
 <div class="in-land" data-px="0.22" data-anchor="top" style="animation-delay: 0s; --z: 90px; --rx: 6deg; position: absolute; left: 15.19%; top: 6.09%; right: 0; bottom: 0; background: #edf9f5"></div>
-<img class="in-land pnl" data-tilt="0.6" data-px="0.15" data-anchor="top" src="assets/images/ship-on-stormy-seas-1600.webp" srcset="assets/images/ship-on-stormy-seas-800.webp 800w, assets/images/ship-on-stormy-seas-1600.webp 1600w" sizes="(max-width: 860px) 73vw, 40vw" alt="Ivan Aivazovsky, Ship on Stormy Seas, about 1850s: a ship heeling over behind a breaking green wave" style="animation-delay: .15s; --ry: 7deg; position: absolute; left: 0; top: 6.5%; width: 72.85%; height: 52.84%; object-fit: cover; display: block">
-<img class="in-land pnl" data-tilt="-0.6" data-px="-0.11" data-anchor="top" src="assets/images/calm-early-evening-sea-1600.webp" srcset="assets/images/calm-early-evening-sea-800.webp 800w, assets/images/calm-early-evening-sea-1600.webp 1600w" sizes="(max-width: 860px) 76vw, 48vw" alt="Ivan Aivazovsky, Calm Early Evening Sea, 1884: a white-sailed ship on still water under tall clouds" style="animation-delay: .4s; --ry: -7deg; position: absolute; left: 24.46%; top: 37.2%; right: 0; bottom: 0; width: 75.54%; height: 62.8%; object-fit: cover; object-position: 82% center; display: block">
+<img class="in-land pnl" data-tilt="0.6" data-px="0.15" data-anchor="top" fetchpriority="high" src="assets/images/ship-on-stormy-seas-1600.webp" srcset="assets/images/ship-on-stormy-seas-800.webp 800w, assets/images/ship-on-stormy-seas-1000.webp 1000w, assets/images/ship-on-stormy-seas-1600.webp 1600w" sizes="(max-width: 860px) 73vw, 40vw" alt="Ivan Aivazovsky, Ship on Stormy Seas, about 1850s: a ship heeling over behind a breaking green wave" style="animation-delay: .15s; --ry: 7deg; position: absolute; left: 0; top: 6.5%; width: 72.85%; height: 52.84%; object-fit: cover; display: block">
+<img class="in-land pnl" data-tilt="-0.6" data-px="-0.11" data-anchor="top" src="assets/images/calm-early-evening-sea-1600.webp" srcset="assets/images/calm-early-evening-sea-800.webp 800w, assets/images/calm-early-evening-sea-1000.webp 1000w, assets/images/calm-early-evening-sea-1600.webp 1600w" sizes="(max-width: 860px) 76vw, 48vw" alt="Ivan Aivazovsky, Calm Early Evening Sea, 1884: a white-sailed ship on still water under tall clouds" style="animation-delay: .4s; --ry: -7deg; position: absolute; left: 24.46%; top: 37.2%; right: 0; bottom: 0; width: 75.54%; height: 62.8%; object-fit: cover; object-position: 82% center; display: block">
 </div>
 </section>
 
 <section id="what-we-do" class="s2">
 <div class="s2imgs" style="background: #184c59; padding: 3.66% 3.66% 3.66% 11%; display: flex; flex-direction: column; gap: calc(19 * var(--u))">
-<div data-tilt="0.5" style="overflow: hidden"><img data-pin="" src="assets/images/calm-sea-1600.webp" srcset="assets/images/calm-sea-800.webp 800w, assets/images/calm-sea-1600.webp 1600w" sizes="(max-width: 860px) 110vw, 48vw" loading="lazy" alt="Ivan Aivazovsky, Calm Sea, 1887: clouds mirrored in a flat, pale sea, with an ox cart on the shore" style="width: 100%; aspect-ratio: 536 / 402; object-fit: cover; display: block"></div>
-<div data-tilt="-0.5" style="overflow: hidden"><img data-pin="" src="assets/images/stormy-sea-at-sunset-1600.webp" srcset="assets/images/stormy-sea-at-sunset-800.webp 800w, assets/images/stormy-sea-at-sunset-1600.webp 1600w" sizes="(max-width: 860px) 110vw, 48vw" loading="lazy" alt="Ivan Aivazovsky, Stormy Sea at Sunset, 1896: a ship driven towards rocks under a low orange sun" style="width: 100%; aspect-ratio: 536 / 376; object-fit: cover; display: block"></div>
+<div data-tilt="0.5" style="overflow: hidden"><img data-pin="" src="assets/images/calm-sea-1600.webp" srcset="assets/images/calm-sea-800.webp 800w, assets/images/calm-sea-1200.webp 1200w, assets/images/calm-sea-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 48vw" loading="lazy" alt="Ivan Aivazovsky, Calm Sea, 1887: clouds mirrored in a flat, pale sea, with an ox cart on the shore" style="width: 100%; aspect-ratio: 536 / 402; object-fit: cover; display: block"></div>
+<div data-tilt="-0.5" style="overflow: hidden"><img data-pin="" src="assets/images/stormy-sea-at-sunset-1600.webp" srcset="assets/images/stormy-sea-at-sunset-800.webp 800w, assets/images/stormy-sea-at-sunset-1200.webp 1200w, assets/images/stormy-sea-at-sunset-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 48vw" loading="lazy" alt="Ivan Aivazovsky, Stormy Sea at Sunset, 1896: a ship driven towards rocks under a low orange sun" style="width: 100%; aspect-ratio: 536 / 376; object-fit: cover; display: block"></div>
 </div>
 <div style="display: flex; flex-direction: column">
 <div class="band" style="height: calc(141 * var(--u)); background: linear-gradient(90deg, #ffffff 15.5%, #edf9f5 15.5%)"></div>
@@ -91,7 +91,7 @@
 </div>
 <div class="g3" style="gap: calc(24 * var(--u)); margin-top: calc(40 * var(--u))">
 <article data-tilt="0.5" class="room rv" style="background: #ffffff; display: flex; flex-direction: column">
-<div class="zoom" style="overflow: hidden"><img data-pin="" src="assets/images/view-of-the-black-sea-1600.webp" srcset="assets/images/view-of-the-black-sea-800.webp 800w, assets/images/view-of-the-black-sea-1600.webp 1600w" sizes="(max-width: 860px) 110vw, 34vw" loading="lazy" alt="Ivan Aivazovsky, View of the Black Sea, 1873: a sailing ship and a rowing boat on calm water" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
+<div class="zoom" style="overflow: hidden"><img data-pin="" src="assets/images/view-of-the-black-sea-1600.webp" srcset="assets/images/view-of-the-black-sea-800.webp 800w, assets/images/view-of-the-black-sea-1200.webp 1200w, assets/images/view-of-the-black-sea-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 34vw" loading="lazy" alt="Ivan Aivazovsky, View of the Black Sea, 1873: a sailing ship and a rowing boat on calm water" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
 <div style="padding: calc(24 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u))">
 
 <h3 style="margin: calc(8 * var(--u)) 0 0; font-size: calc(26 * var(--u)); line-height: calc(32 * var(--u)); font-weight: 700">Calm<span style="color: #48abb0">.</span></h3>
@@ -99,7 +99,7 @@
 </div>
 </article>
 <article data-tilt="0" class="room rv st2" style="background: #ffffff; display: flex; flex-direction: column">
-<div class="zoom" style="overflow: hidden"><img data-pin="" src="assets/images/storm-at-sea-1600.webp" srcset="assets/images/storm-at-sea-800.webp 800w, assets/images/storm-at-sea-1600.webp 1600w" sizes="(max-width: 860px) 110vw, 34vw" loading="lazy" alt="Ivan Aivazovsky, Storm at Sea, 1873: a crowded rowing boat pulling away from a sinking ship in green waves" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
+<div class="zoom" style="overflow: hidden"><img data-pin="" src="assets/images/storm-at-sea-1600.webp" srcset="assets/images/storm-at-sea-800.webp 800w, assets/images/storm-at-sea-1200.webp 1200w, assets/images/storm-at-sea-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 34vw" loading="lazy" alt="Ivan Aivazovsky, Storm at Sea, 1873: a crowded rowing boat pulling away from a sinking ship in green waves" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
 <div style="padding: calc(24 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u))">
 
 <h3 style="margin: calc(8 * var(--u)) 0 0; font-size: calc(26 * var(--u)); line-height: calc(32 * var(--u)); font-weight: 700">Storm<span style="color: #48abb0">.</span></h3>
@@ -107,7 +107,7 @@
 </div>
 </article>
 <article data-tilt="-0.5" class="room rv st3" style="background: #ffffff; display: flex; flex-direction: column">
-<div class="zoom" style="overflow: hidden"><img data-pin="" src="assets/images/constantinople-in-moonlight-1600.webp" srcset="assets/images/constantinople-in-moonlight-800.webp 800w, assets/images/constantinople-in-moonlight-1600.webp 1600w" sizes="(max-width: 860px) 110vw, 34vw" loading="lazy" alt="Ivan Aivazovsky, Constantinople in Moonlight, about 1860: a full moon over the harbour, its light on the water" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
+<div class="zoom" style="overflow: hidden"><img data-pin="" src="assets/images/constantinople-in-moonlight-1600.webp" srcset="assets/images/constantinople-in-moonlight-800.webp 800w, assets/images/constantinople-in-moonlight-1200.webp 1200w, assets/images/constantinople-in-moonlight-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 34vw" loading="lazy" alt="Ivan Aivazovsky, Constantinople in Moonlight, about 1860: a full moon over the harbour, its light on the water" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
 <div style="padding: calc(24 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u))">
 
 <h3 style="margin: calc(8 * var(--u)) 0 0; font-size: calc(26 * var(--u)); line-height: calc(32 * var(--u)); font-weight: 700">Light<span style="color: #48abb0">.</span></h3>
@@ -128,7 +128,7 @@
 </div>
 </div>
 <div class="s2imgs" style="background: #184c59; padding: 3.66% 11% 3.66% 3.66%; display: flex; flex-direction: column; gap: calc(19 * var(--u))">
-<div data-tilt="0.5" style="overflow: hidden"><img data-pin="" src="assets/images/the-ninth-wave-1600.webp" srcset="assets/images/the-ninth-wave-800.webp 800w, assets/images/the-ninth-wave-1600.webp 1600w" sizes="(max-width: 860px) 110vw, 48vw" loading="lazy" alt="Ivan Aivazovsky, The Ninth Wave, 1850: survivors clinging to a mast as a huge wave rises at sunrise" style="width: 100%; aspect-ratio: 536 / 402; object-fit: cover; display: block"></div>
+<div data-tilt="0.5" style="overflow: hidden"><img data-pin="" src="assets/images/the-ninth-wave-1600.webp" srcset="assets/images/the-ninth-wave-800.webp 800w, assets/images/the-ninth-wave-1200.webp 1200w, assets/images/the-ninth-wave-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 48vw" loading="lazy" alt="Ivan Aivazovsky, The Ninth Wave, 1850: survivors clinging to a mast as a huge wave rises at sunrise" style="width: 100%; aspect-ratio: 536 / 402; object-fit: cover; display: block"></div>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(19 * var(--u))">
 <div data-tilt="-0.5" style="overflow: hidden"><img data-pin="" src="assets/images/wave-detail-1000.webp" srcset="assets/images/wave-detail-500.webp 500w, assets/images/wave-detail-1000.webp 1000w" sizes="(max-width: 860px) 56vw, 24vw" loading="lazy" alt="Ivan Aivazovsky, Wave on the High Sea, 1898: a detail of brushstrokes of white spray along the crest of a wave" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div>
 <div data-tilt="0.5" style="overflow: hidden"><img data-pin="" src="assets/images/black-sea-detail-1000.webp" srcset="assets/images/black-sea-detail-500.webp 500w, assets/images/black-sea-detail-1000.webp 1000w" sizes="(max-width: 860px) 56vw, 24vw" loading="lazy" alt="Ivan Aivazovsky, The Black Sea, 1881: a detail of a tiny ship on the horizon above dark waves" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div>

@@ -1,6 +1,9 @@
 /* Design tokens
    Single source for colours, gradients, type and the scale unit. The layout is drawn on a 1375px grid; --u = 1/1375 of the page width, so every size scales with the viewport (min 0.75px, 1px on phones). */
 
+/* Gelasio 400 to 700 in one file, Latin letters only (no italic). Licence: assets/fonts/OFL.txt */
+@font-face{font-family:Gelasio;font-weight:400 700;font-display:swap;src:url(../assets/fonts/gelasio-latin.woff2) format('woff2')}
+
 :root{
   /* colour */
   --ink:#2a2a2a;          /* body text */

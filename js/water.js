@@ -106,8 +106,7 @@ function createSurface(host) {
 }
 
 export function initWater() {
-  const surfaces = Array.from(document.querySelectorAll('.uw-surf')).map(createSurface).filter(Boolean);
-  if (!surfaces.length) return;
+  const surfaces = [];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0, last = 0, seconds = 40;
 
@@ -130,6 +129,18 @@ export function initWater() {
     entries.forEach((e) => { find(e.target).visible = e.isIntersecting; });
     update();
   }, { rootMargin: '80px' });
-  surfaces.forEach((s) => { s.resize(); sizes.observe(s.host); views.observe(s.host); });
   reduced.addEventListener('change', update);
+
+  /* Compiling the shaders takes a moment, so wait until the page has loaded, then set up one surface per idle moment */
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 50));
+  const hosts = Array.from(document.querySelectorAll('.uw-surf'));
+  const setUpNext = () => {
+    const host = hosts.shift();
+    if (!host) return;
+    const s = createSurface(host);
+    if (s) { surfaces.push(s); s.resize(); sizes.observe(host); views.observe(host); }
+    idle(setUpNext);
+  };
+  if (document.readyState === 'complete') idle(setUpNext);
+  else window.addEventListener('load', () => idle(setUpNext), { once: true });
 }

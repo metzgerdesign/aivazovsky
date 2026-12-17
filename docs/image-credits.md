@@ -17,4 +17,4 @@ Paintings by Ivan Aivazovsky (1817–1900). Every scan is marked public domain o
 
 `social-preview.jpg` is a 1200 × 630 crop of Ship on Stormy Seas, used for link previews.
 
-Each painting has two widths (800/1600px, or 500/1000px for the close-ups), chosen by `srcset`. Export as WebP, quality 80.
+Each painting has several widths, chosen by `srcset`: 800/1000/1600px for the two in the hero, 800/1200/1600px for the rest, 500/1000px for the close-ups. The 1000/1200px ones are scaled down from the 1600px files. Export as WebP, quality 80. The logo has 200/300/400px.

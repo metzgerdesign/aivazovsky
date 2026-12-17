@@ -18,6 +18,7 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `js/main.js` — entry point: pointer response of buttons, ticket cards and the demo popup, demo notice (`[data-demo]` links open `#demo-dialog`; a click beside it closes it), demo newsletter form, starts the motion.
 - `.github/workflows/pages.yml` — publishes the site files to GitHub Pages on push to `main`. New top-level pages or folders must be added to its copy step.
 - `assets/images/` — paintings and logo.
+- `assets/fonts/` — Gelasio, served by the site itself: one variable file with Latin letters only. Other scripts or italics need more files.
 - `design/` — original concept mockups and the canvas prototypes the site was exported from. Reference only; not served.
 - `docs/design-system.md` — the visual rules in prose.
 - `docs/image-credits.md` — which painting fills each image file, its source scan and export sizes. Update it when swapping images.
