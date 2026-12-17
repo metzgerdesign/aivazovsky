@@ -7,7 +7,7 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - No tests or linters yet. Before finishing a change, open the page and scroll through it at desktop width and at ~390px wide.
 
 ## Structure
-- `index.html` — all markup, one `<section>` per block: hero, `#what-we-do`, facts, `#rooms`, `#gallery` (“Up close”), `#calendar`, `#tickets`, `#about` (Plan your visit), footer.
+- `index.html` — all markup, one `<section>` per block: hero, `#what-we-do`, facts, `#rooms`, `#gallery` (“Up close”), `#events`, `#tickets`, `#about` (Plan your visit), footer.
 - `css/tokens.css` — colours, gradients, font stack, and the scale unit `--u`. Start here for any colour or type change.
 - `css/base.css` — page basics, grid layouts, ticket card states, phone layout (≤860px).
 - `css/underwater.css` — light rays, caustics and particles over the teal gradient blocks and the footer.

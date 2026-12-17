@@ -7,11 +7,14 @@ html{scroll-behavior:smooth}
 a{color:#2a2a2a}
 a:hover{color:#184c59}
 .hero{display:grid;grid-template-columns:minmax(0,182fr) minmax(0,449fr) minmax(0,744fr)}
-.nav{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse;align-items:flex-start} /* flex-start keeps each link as wide as its text, so the hover line sits beside it */
+.nav{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse} /* links fill the column and stay still; only the label inside turns (css/motion.css), so the pointer never loses it */
+.nav a{display:flex;align-items:flex-start}
+.nav span{display:block;padding-left:6px}
 .nav a,.lnk{text-decoration:none}
 .nav a{color:#2a2a2a}
 .nav a:hover,.lnk:hover{color:#48abb0 !important}
-.btn:focus-visible,.nav a:focus-visible,.lnk:focus-visible{outline:2px solid #48abb0;outline-offset:4px}
+.nav a:focus-visible{outline:none}
+.btn:focus-visible,.nav a:focus-visible span,.lnk:focus-visible{outline:2px solid #48abb0;outline-offset:4px}
 .s2{display:grid;grid-template-columns:minmax(0,628fr) minmax(0,747fr)}
 .s2r{display:grid;grid-template-columns:minmax(0,747fr) minmax(0,628fr)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -40,6 +43,13 @@ a:hover{color:#184c59}
 
 /* Concept notices: this is a portfolio piece, nothing is sold or collected */
 .demo-note{margin:0;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));color:var(--teal-label)}
+/* Opening hours and venue, above the events list */
+.info-strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(12 * var(--u)) calc(64 * var(--u));align-items:baseline;margin:calc(40 * var(--u)) 0 0;padding:calc(28 * var(--u));background:var(--mint)}
+.info-strip dt{font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));letter-spacing:calc(1 * var(--u));color:var(--teal-label)}
+.info-strip dd{margin:0;font-size:calc(17 * var(--u));line-height:calc(26 * var(--u))}
+/* Newsletter email field. Selected: a 2px dark teal stroke, drawn as an outline over the border so nothing shifts */
+.subscribe input{box-sizing:border-box;height:calc(54 * var(--u));padding:0 calc(18 * var(--u));border:1px solid #9fc3bb;border-radius:calc(12 * var(--u));background:var(--white);font-family:inherit;font-size:calc(17 * var(--u));color:var(--ink)}
+.subscribe input:focus{border-color:var(--teal-deep);outline:2px solid var(--teal-deep);outline-offset:-1px}
 /* Footer: title and links on top, credit and concept note below; the note is as wide as the links above it */
 .footer{padding:calc(56 * var(--u)) calc(72 * var(--u)) calc(56 * var(--u)) calc(182 * var(--u));background:var(--grad-footer);color:var(--mist)}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(32 * var(--u)) calc(48 * var(--u));align-items:center}
@@ -63,8 +73,10 @@ a:hover{color:#184c59}
 @media (max-width:860px){
 .demo-card{padding:48px 40px 32px}
 .footer-grid{grid-template-columns:minmax(0,1fr);gap:24px}
-.nav a{background-position:left bottom !important;background-size:0 1px !important}
-.nav a:hover{background-size:100% 1px !important}
+.info-strip{grid-template-columns:minmax(0,1fr)}
+.info-strip dt+dd+dt{margin-top:12px}
+.nav span{background-position:left bottom !important;background-size:0 1px !important}
+.nav a:hover span{background-size:100% 1px !important}
 #top{--u:1px !important}
 .hero,.s2,.s2r,.g3,.g2,.g2-even{grid-template-columns:minmax(0,1fr)}
 .navcol{padding:24px 24px 0 !important}

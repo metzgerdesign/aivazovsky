@@ -6,11 +6,11 @@
   --ink:#2a2a2a;          /* body text */
   --white:#ffffff;
   --mist:#eff3f3;         /* light text on teal, section tint */
-  --mint:#edf9f5;         /* hero panel, calendar hours */
+  --mint:#edf9f5;         /* hero panel, opening hours and venue */
   --teal-deep:#184c59;    /* image wells, headings */
   --teal-label:#2e6b70;   /* small labels */
   --accent:#48abb0;       /* full stop after headings, harpoons */
-  --line:#cfe2dd;         /* rules in the calendar */
+  --line:#cfe2dd;         /* rules in the events list */
   /* gradients */
   --grad-deep:linear-gradient(165deg,#7aa39b 0%,#447376 50%,#1f525e 100%);
   --grad-ticket:linear-gradient(165deg,#37636a 0%,#2e5d66 50%,#1f525e 100%); /* highlighted ticket: darker start so small text passes 4.5:1 */

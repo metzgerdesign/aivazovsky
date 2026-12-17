@@ -22,8 +22,14 @@
 .room:hover .zoom img{transform:scale(1.05)}
 .lnk svg{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 .lnk:hover svg{transform:translateX(6px)}
-.nav a{background:linear-gradient(#48abb0,#48abb0) left top/1px 0 no-repeat;padding-left:6px;transition:background-size .5s cubic-bezier(.22,.61,.36,1),color .3s}
-.nav a:hover{background-size:1px 100%}
+.nav a{transition:color .3s}
+.nav span{background:linear-gradient(#48abb0,#48abb0) left top/1px 0 no-repeat;transform-origin:50% 0;transition:background-size .5s cubic-bezier(.22,.61,.36,1),rotate .7s cubic-bezier(.22,.61,.36,1)}
+.nav a:hover span{background-size:1px 100%}
+/* Hero menu: with the pointer over it every label swings 45deg from its first letter, the hovered one 75deg */
+@media (hover:hover) and (min-width:861px){
+.nav:hover span,.nav:has(a:focus-visible) span{rotate:45deg}
+.nav a:hover span,.nav a:focus-visible span{rotate:75deg}
+}
 /* Ticket cards (up to 3deg) and the demo popup (up to 2deg, at the window edges) turn to face the pointer. --mx/--my (-1 to 1) are eased in js/main.js. Uses transform, so it adds to the scroll tilt (rotate). */
 .tier{transform:rotateX(calc(var(--my,0) * -3deg)) rotateY(calc(var(--mx,0) * 3deg));transition:translate .9s cubic-bezier(.4,0,.15,1),filter .9s cubic-bezier(.4,0,.15,1)}
 .demo-slot{perspective:1400px}

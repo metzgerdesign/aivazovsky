@@ -10,7 +10,7 @@
 |---|---|---|
 | `--ink` | #2a2a2a | Body text |
 | `--mist` | #eff3f3 | Text on teal, light section background |
-| `--mint` | #edf9f5 | Hero panel, opening-hours strip |
+| `--mint` | #edf9f5 | Hero panel, opening-hours and venue strip |
 | `--teal-deep` | #184c59 | Image wells, large numbers |
 | `--teal-label` | #2e6b70 | Small labels |
 | `--accent` | #48abb0 | Heading full stops, harpoon icons, focus rings |
@@ -26,6 +26,8 @@ Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u
 - **Harpoon link:** bold text + 32×14u teal harpoon SVG; the harpoon nudges right on hover.
 - **Room card:** white, 4:3 painting on top, label / title / text below; lifts and zooms on hover.
 - **Ticket card:** white, square corners, each with a harpoon “Buy” link; the whole card is clickable and opens the demo popup. Standard, on the left, is always highlighted with `--grad-ticket`, light text and underwater light; cards can’t be selected. On hover every card rises 8u over a soft teal shadow and turns up to 3° to face the pointer; the highlighted one also brightens slightly.
+- **Hero menu:** vertical labels. With the pointer over the menu every label swings 45° from its first letter; the hovered one goes to 75°, turns `--accent` and gets a thin line beside it. On phones it is a plain row with an underline on hover.
+- **Email field:** 54u tall, 12u radius, thin pale teal border; 2px `--teal-deep` stroke when selected.
 - **Footer:** `--grad-footer` with the same underwater light as the teal panels. Title and links on top; painting credit on the left below, concept note to its right under the links. One column on phones.
 - **Demo popup:** white, square corners, 720u wide with 136u top, 160u side and 104u bottom padding (48/40/32px on phones), over a teal veil; text aligned left, sitting slightly below the middle. Turns to face the pointer anywhere in the window, up to 2° at the window edges. Closes with its button, Escape or a click beside it. It rises from the bottom leaning back, lands flat, and drops back the same way when closed.
 
