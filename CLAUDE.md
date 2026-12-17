@@ -35,4 +35,5 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `overflow-x: clip` on `#top` and `overflow-x: hidden` on `body` stop lifted panels from causing sideways scroll. Keep them.
 - Parallax uses the `translate`/`rotate`/`scale` properties, not `transform`, so it composes with CSS animations. Don’t switch them to `transform`.
 - This is a portfolio concept: venue, dates, prices and events are fictional and the site says so. Nothing may look like a real sale or sign-up. Ask before inventing more content.
+- GitHub Pages lets browsers cache files for 10 minutes. When you change the logo or favicon under the same name, raise its `?v=` number in `index.html`.
 - The paintings are public domain scans from Wikimedia Commons, one per slot. Attributions are unverified; see `docs/image-credits.md` before captioning them.
