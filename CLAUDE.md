@@ -11,6 +11,7 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `css/tokens.css` — colours, gradients, font stack, and the scale unit `--u`. Start here for any colour or type change.
 - `css/base.css` — page basics, grid layouts, ticket card states, phone layout (≤860px).
 - `css/underwater.css` — light rays, caustics and particles over the teal gradient blocks.
+- `css/button.css` — the CTA button (`.btn`): look, hover growth, underwater light and pointer displacement.
 - `css/motion.css` — hero entrance, scroll reveals, hover details.
 - `js/motion.js` — scroll-linked effects (parallax, painting drift, panel lift/tilt, smooth wheel scroll).
 - `js/main.js` — entry point: ticket selection, demo notice (`[data-demo]` links open `#demo-dialog`), demo newsletter form, starts the motion.

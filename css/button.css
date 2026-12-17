@@ -1,0 +1,40 @@
+/* CTA button
+   Markup: .btn > .btn-bg (gradient, with the .uw underwater layers inside) + .btn-label.
+   As the pointer comes close, the teal blocks' underwater light starts to show and label and background slide slightly apart.
+   On hover both reach full strength and the button grows; keyboard focus lights and grows it too.
+   js/main.js sets --mx and --my (pointer position from the centre, -1 to 1) and --glow (light, 0 to 1) on the button. */
+
+.btn{--grow:1.08;position:relative;isolation:isolate;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:calc(169 * var(--u));height:calc(54 * var(--u));padding:0 calc(28 * var(--u));border:0;border-radius:calc(12 * var(--u));background:none;font:700 calc(17 * var(--u)) var(--font-serif);text-decoration:none;cursor:pointer}
+.btn-wide{--grow:1.04} /* full-width buttons grow less, so the added pixels look the same */
+.btn-bg{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--grad-button)}
+.btn-label{position:relative;color:var(--white)}
+
+/* The same layers as css/underwater.css, scaled down for the button, with fewer, slightly brighter rays.
+   Particle tiles are whole fractions of the originals, so the shared drift animations still loop without a jump. */
+.btn .uw{inset:calc(-8 * var(--u));background:var(--grad-deep);opacity:0}
+.btn .uw-rays{inset:-10% -30%;background:repeating-linear-gradient(102deg,rgba(255,255,255,0) 0 5%,rgba(214,250,240,.2) 7%,rgba(255,255,255,0) 9.5% 24%);filter:blur(calc(1.5 * var(--u)));-webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent);mask-image:linear-gradient(to bottom,#000 20%,transparent)}
+.btn .uw-rays2{background:repeating-linear-gradient(97deg,rgba(255,255,255,0) 0 8%,rgba(200,245,235,.14) 10%,rgba(255,255,255,0) 12.5% 37%)}
+.btn .uw-caus{background-size:calc(140 * var(--u)) calc(60 * var(--u))}
+/* Six particle sizes, 0.4u to 2.2u in radius, on tiles of different sizes, so the mix looks random */
+.btn .uw-snow{opacity:.6;background-image:radial-gradient(circle at 20% 30%,rgba(235,250,246,0.5) 0 calc(0.5 * var(--u)),transparent calc(1.1 * var(--u))),radial-gradient(circle at 70% 80%,rgba(235,250,246,0.35) 0 calc(1.5 * var(--u)),transparent calc(2.1 * var(--u))),radial-gradient(circle at 45% 10%,rgba(235,250,246,0.42) 0 calc(0.9 * var(--u)),transparent calc(1.5 * var(--u)));background-size:calc(173 / 2 * var(--u)) calc(211 / 3 * var(--u)),calc(97 * var(--u)) calc(139 / 2 * var(--u)),calc(251 / 2 * var(--u)) calc(181 / 2 * var(--u))}
+.btn .uw-snow2{opacity:.4;background-image:radial-gradient(circle at 60% 20%,rgba(235,250,246,0.45) 0 calc(2.2 * var(--u)),transparent calc(2.8 * var(--u))),radial-gradient(circle at 30% 60%,rgba(235,250,246,0.5) 0 calc(0.4 * var(--u)),transparent calc(1 * var(--u))),radial-gradient(circle at 85% 75%,rgba(235,250,246,0.4) 0 calc(1.2 * var(--u)),transparent calc(1.8 * var(--u)));background-size:calc(311 / 3 * var(--u)) calc(263 / 3 * var(--u)),calc(67 * var(--u)) calc(103 * var(--u)),calc(149 * var(--u)) calc(227 / 3 * var(--u))}
+.btn:focus-visible .uw{opacity:1}
+@media (hover:hover){.btn:hover .uw{opacity:1}}
+
+@media (prefers-reduced-motion: no-preference){
+.btn{transition:scale .9s cubic-bezier(.4,0,.15,1)}
+/* --glow is eased in js/main.js, so no transition here. Unlit layers are hidden, which also rests their animations. */
+.btn .uw{opacity:var(--glow,0)}
+.btn:not([data-lit],:hover,:focus-visible) .uw{visibility:hidden}
+.btn .uw-rays{animation-duration:5s,2.5s}
+.btn .uw-rays2{animation-duration:3.7s,1.9s}
+.btn:focus-visible{scale:var(--grow)}
+.btn:focus-visible .uw{opacity:var(--glow,1)}
+/* Label leans towards the pointer, background slips the other way. The easing is in js/main.js, so no transition here. */
+.btn-label{will-change:translate;translate:calc(var(--mx,0) * 8 * var(--u)) calc(var(--my,0) * 5 * var(--u))}
+.btn-bg{will-change:translate;translate:calc(var(--mx,0) * -4 * var(--u)) calc(var(--my,0) * -3 * var(--u))}
+@media (hover:hover){
+.btn:hover{scale:var(--grow)}
+.btn:hover .uw{opacity:var(--glow,1)}
+}
+}

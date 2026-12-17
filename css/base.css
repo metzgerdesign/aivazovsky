@@ -11,7 +11,7 @@ a:hover{color:#184c59}
 .nav a,.lnk{text-decoration:none}
 .nav a{color:#2a2a2a}
 .nav a:hover,.lnk:hover{color:#48abb0 !important}
-.btn:hover,.tier:hover{filter:brightness(1.08)}
+.tier:hover{filter:brightness(1.08)}
 .btn:focus-visible,.nav a:focus-visible,.tierbtn:focus-visible,.lnk:focus-visible{outline:2px solid #48abb0;outline-offset:4px}
 .s2{display:grid;grid-template-columns:minmax(0,628fr) minmax(0,747fr)}
 .s2r{display:grid;grid-template-columns:minmax(0,747fr) minmax(0,628fr)}
@@ -31,7 +31,6 @@ a:hover{color:#184c59}
 .demo-dialog h2{margin:0;font-size:calc(36 * var(--u));line-height:calc(40 * var(--u))}
 .demo-dialog .stop{color:var(--accent)}
 .demo-dialog p{margin:calc(20 * var(--u)) 0 calc(32 * var(--u));font-size:calc(17 * var(--u));line-height:calc(24.4 * var(--u))}
-.demo-dialog .btn{height:calc(54 * var(--u));padding:0 calc(28 * var(--u));border:0;border-radius:calc(12 * var(--u));background:var(--grad-button);color:var(--white);font:700 calc(17 * var(--u)) var(--font-serif);cursor:pointer}
 
 /* Phone layout: --u falls back to 1px and grids stack */
 @media (max-width:860px){
