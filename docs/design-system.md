@@ -17,7 +17,7 @@
 | `--accent` | #48abb0 | Heading full stops, harpoon icons, focus rings |
 | `--line` | #cfe2dd | Rules |
 
-Gradients: `--grad-deep` (165°, #7aa39b → #447376 → #1f525e) for the teal blocks; `--grad-ticket` (165°, #37636a → #2e5d66 → #1f525e) for the selected ticket, darker so its small text stays readable; `--grad-button` (90°, #7fa89d → #174c59) for buttons.
+Gradients: `--grad-deep` (165°, #7aa39b → #447376 → #1f525e) for the teal blocks; `--grad-ticket` (165°, #37636a → #2e5d66 → #1f525e) for the highlighted ticket, darker so its small text stays readable; `--grad-button` (90°, #7fa89d → #174c59) for buttons.
 
 ## Type
 Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u/60u; card titles 22–26u; body 17u/24.4u; labels 14u/20u with 1u letter spacing.
@@ -26,7 +26,7 @@ Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u
 - **Button:** 54u tall, 12u radius, `--grad-button`, white bold 17u. Within 120px of the pointer it starts to react: a faint underwater light and a slight displacement (40% of the hover strength at the edge). On hover or keyboard focus it grows (8%, full-width 4%), casts a soft blurred shadow and fills with the underwater light over `--grad-deep`, like the teal blocks; on hover the label leans towards the pointer while the background slips the other way.
 - **Harpoon link:** bold text + 32×14u teal harpoon SVG; the harpoon nudges right on hover.
 - **Room card:** white, 4:3 painting on top, label / title / text below; lifts and zooms on hover.
-- **Ticket card:** white, square corners; selected = `--grad-ticket` with light text and a harpoon “Buy ticket” link.
+- **Ticket card:** white, square corners, each with a harpoon “Buy” link. Standard, on the left, is always highlighted with `--grad-ticket`, light text and underwater light; cards can’t be selected. On hover every card rises 8u over a soft teal shadow and turns up to 3° to face the pointer; the highlighted one also brightens slightly.
 
 ## Motion
 Slow and tidal: long soft easing, no bounce. Hero elements land from above on load; sections rise in as they enter; panels land flat mid-screen and lift as they leave; teal blocks carry moving underwater light. All motion is off under reduced-motion.

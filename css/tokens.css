@@ -14,7 +14,7 @@
   --line:#cfe2dd;         /* rules in the calendar */
   /* gradients */
   --grad-deep:linear-gradient(165deg,#7aa39b 0%,#447376 50%,#1f525e 100%);
-  --grad-ticket:linear-gradient(165deg,#37636a 0%,#2e5d66 50%,#1f525e 100%); /* selected ticket: darker start so small text passes 4.5:1 */
+  --grad-ticket:linear-gradient(165deg,#37636a 0%,#2e5d66 50%,#1f525e 100%); /* highlighted ticket: darker start so small text passes 4.5:1 */
   --grad-button:linear-gradient(90deg,#7fa89d 0%,#174c59 100%);
   /* type */
   --font-serif:Gelasio,Georgia,'Times New Roman',serif;

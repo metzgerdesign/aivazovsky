@@ -1,5 +1,5 @@
 /* Underwater light
-   Rays, caustics and drifting particles layered over the teal gradient blocks (.s2text) and the selected ticket card. Static under reduced motion. */
+   Rays, caustics and drifting particles layered over the teal gradient blocks (.s2text) and the highlighted ticket card. Static under reduced motion. */
 
 .s2text{position:relative;overflow:hidden;isolation:isolate}
 .s2text>:not(.uw){position:relative;z-index:1}
@@ -12,7 +12,6 @@
 .uw-snow2{background:radial-gradient(circle at 60% 20%,rgba(235,250,246,.55) 0 1px,transparent 1.7px),radial-gradient(circle at 30% 60%,rgba(235,250,246,.25) 0 1px,transparent 1.7px),radial-gradient(circle at 85% 75%,rgba(235,250,246,.35) 0 1px,transparent 1.7px);background-size:calc(311 * var(--u)) calc(263 * var(--u)),calc(67 * var(--u)) calc(103 * var(--u)),calc(149 * var(--u)) calc(227 * var(--u));opacity:.7;filter:blur(.7px)}
 .tier{isolation:isolate}
 .tier>*{position:relative;z-index:1}
-.tier-on::before{z-index:2}
 .tier-on::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(102deg,rgba(255,255,255,0) 0 6%,rgba(214,250,240,.12) 8%,rgba(255,255,255,0) 11% 15%),radial-gradient(circle,rgba(235,250,246,.45) 0 1px,transparent 1.6px);background-size:100% 100%,calc(90 * var(--u)) calc(110 * var(--u));-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
 @media (prefers-reduced-motion: no-preference){
 .uw-rays{animation:uwSway 13s ease-in-out infinite alternate,uwFlick 5s ease-in-out infinite alternate}

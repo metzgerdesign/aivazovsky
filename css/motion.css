@@ -24,7 +24,10 @@
 .lnk:hover svg{transform:translateX(6px)}
 .nav a{background:linear-gradient(#48abb0,#48abb0) left top/1px 0 no-repeat;padding-left:6px;transition:background-size .5s cubic-bezier(.22,.61,.36,1),color .3s}
 .nav a:hover{background-size:1px 100%}
-.tier-on::before{content:"";position:absolute;inset:0;background:#ffffff;pointer-events:none;animation:inFade .7s cubic-bezier(.22,.61,.36,1) reverse both}
-.buy{animation:inSlide .7s cubic-bezier(.22,.61,.36,1) .2s both}
-@keyframes inSlide{from{opacity:0;transform:translateX(-12px)}}
+/* Cards turn to face the pointer, up to 3deg. --mx/--my (-1 to 1) are eased in js/main.js. Uses transform, so it adds to the scroll tilt (rotate). */
+.tier{transform:rotateX(calc(var(--my,0) * -3deg)) rotateY(calc(var(--mx,0) * 3deg));transition:translate .9s cubic-bezier(.4,0,.15,1),filter .9s cubic-bezier(.4,0,.15,1)}
+.tier-shadow{transition:opacity .9s cubic-bezier(.4,0,.15,1)}
+@media (hover:hover){
+.tier-slot:hover .tier{translate:0 calc(-8 * var(--u))}
+}
 }
