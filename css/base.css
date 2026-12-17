@@ -7,7 +7,7 @@ html{scroll-behavior:smooth}
 a{color:#2a2a2a}
 a:hover{color:#184c59}
 .hero{display:grid;grid-template-columns:minmax(0,182fr) minmax(0,449fr) minmax(0,744fr)}
-.nav{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse}
+.nav{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse;align-items:flex-start} /* flex-start keeps each link as wide as its text, so the hover line sits beside it */
 .nav a,.lnk{text-decoration:none}
 .nav a{color:#2a2a2a}
 .nav a:hover,.lnk:hover{color:#48abb0 !important}
