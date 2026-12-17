@@ -24,8 +24,20 @@
 .lnk:hover svg{transform:translateX(6px)}
 .nav a{background:linear-gradient(#48abb0,#48abb0) left top/1px 0 no-repeat;padding-left:6px;transition:background-size .5s cubic-bezier(.22,.61,.36,1),color .3s}
 .nav a:hover{background-size:1px 100%}
-/* Cards turn to face the pointer, up to 3deg. --mx/--my (-1 to 1) are eased in js/main.js. Uses transform, so it adds to the scroll tilt (rotate). */
+/* Ticket cards (up to 3deg) and the demo popup (up to 2deg, at the window edges) turn to face the pointer. --mx/--my (-1 to 1) are eased in js/main.js. Uses transform, so it adds to the scroll tilt (rotate). */
 .tier{transform:rotateX(calc(var(--my,0) * -3deg)) rotateY(calc(var(--mx,0) * 3deg));transition:translate .9s cubic-bezier(.4,0,.15,1),filter .9s cubic-bezier(.4,0,.15,1)}
+.demo-slot{perspective:1400px}
+/* Demo popup: comes up from below leaning back and lands flat, like the page's panels; closing sends it back down.
+   The plain rules are the way out, the [open] ones the way in. Browsers without allow-discrete open and close it at once. */
+.demo-dialog{pointer-events:none;overflow:clip;background-color:transparent;transition:background-color .7s ease,display .7s allow-discrete,overlay .7s allow-discrete}
+.demo-dialog .demo-slot{opacity:0;transform:perspective(1400px) translateY(60vh) rotateX(24deg) rotateY(-5deg) scale(1.07);box-shadow:0 54px 84px rgba(16,52,61,.32);transition:transform .7s cubic-bezier(.5,0,.8,.45),opacity .35s ease .3s,box-shadow .7s}
+.demo-dialog[open]{pointer-events:auto;overflow:auto;background-color:rgba(24,76,89,.6);transition:background-color .7s ease,overflow 0s 1.2s allow-discrete} /* scrolls only once landed, so no scrollbar flashes up */
+.demo-dialog[open] .demo-slot{opacity:1;transform:perspective(1400px) translateY(0) rotateX(0deg) rotateY(0deg) scale(1);box-shadow:0 8px 14px rgba(16,52,61,0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .35s ease,box-shadow 1.2s}
+@starting-style{
+.demo-dialog[open]{overflow:clip;background-color:transparent}
+.demo-dialog[open] .demo-slot{opacity:0;transform:perspective(1400px) translateY(60vh) rotateX(24deg) rotateY(-5deg) scale(1.07);box-shadow:0 54px 84px rgba(16,52,61,.32)}
+}
+.demo-card{transform:rotateX(calc(var(--my,0) * -2deg)) rotateY(calc(var(--mx,0) * 2deg))}
 .tier-shadow{transition:opacity .9s cubic-bezier(.4,0,.15,1)}
 @media (hover:hover){
 .tier-slot:hover .tier{translate:0 calc(-8 * var(--u))}

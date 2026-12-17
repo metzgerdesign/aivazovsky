@@ -20,6 +20,11 @@ function initDemoLinks() {
   document.querySelectorAll('[data-demo]').forEach((link) => {
     link.addEventListener('click', (e) => { e.preventDefault(); dialog.showModal(); });
   });
+  /* A click beside the card closes it. The press must start there too, so dragging a text selection outwards doesn't. */
+  const isBeside = (e) => !e.target.closest('.demo-slot');
+  let pressedBeside = false;
+  dialog.addEventListener('pointerdown', (e) => { pressedBeside = isBeside(e); });
+  dialog.addEventListener('click', (e) => { if (pressedBeside && isBeside(e)) dialog.close(); });
 }
 
 const clampUnit = (n) => Math.max(-1, Math.min(1, n));
@@ -52,10 +57,11 @@ function easeVars(el, names, ms, onStep) {
   };
 }
 
-/* Ticket cards turn to face the pointer while it is over them (css/motion.css turns --mx/--my into the tilt). */
+/* Ticket cards turn to face the pointer while it is over them; the demo popup follows it across the whole window
+   (css/motion.css turns --mx/--my into the tilt). */
 function initCardTilt() {
-  document.querySelectorAll('.tier').forEach((card) => {
-    const slot = card.parentElement; // stays still while the card moves
+  document.querySelectorAll('.tier, .demo-card').forEach((card) => {
+    const slot = card.closest('dialog') || card.parentElement; // stays still while the card moves; the dialog fills the window
     const ease = easeVars(card, ['--mx', '--my'], [130, 130]);
     slot.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' || reducedMotion.matches) return;
@@ -63,6 +69,7 @@ function initCardTilt() {
       ease([clampUnit((e.clientX - r.left) / r.width * 2 - 1), clampUnit((e.clientY - r.top) / r.height * 2 - 1)]);
     });
     slot.addEventListener('pointerleave', () => ease([0, 0]));
+    slot.addEventListener('close', () => ease([0, 0]));
   });
 }
 

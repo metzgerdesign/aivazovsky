@@ -8,13 +8,13 @@
   --mist:#eff3f3;         /* light text on teal, section tint */
   --mint:#edf9f5;         /* hero panel, calendar hours */
   --teal-deep:#184c59;    /* image wells, headings */
-  --teal-dark:#20545f;    /* footer */
   --teal-label:#2e6b70;   /* small labels */
   --accent:#48abb0;       /* full stop after headings, harpoons */
   --line:#cfe2dd;         /* rules in the calendar */
   /* gradients */
   --grad-deep:linear-gradient(165deg,#7aa39b 0%,#447376 50%,#1f525e 100%);
   --grad-ticket:linear-gradient(165deg,#37636a 0%,#2e5d66 50%,#1f525e 100%); /* highlighted ticket: darker start so small text passes 4.5:1 */
+  --grad-footer:linear-gradient(180deg,#3d6b6f 0%,#1f525e 50%,#103844 100%); /* fades darker downwards; mid-tone start so small text stays readable */
   --grad-button:linear-gradient(90deg,#7fa89d 0%,#174c59 100%);
   /* type */
   --font-serif:Gelasio,Georgia,'Times New Roman',serif;

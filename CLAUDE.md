@@ -10,11 +10,11 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `index.html` — all markup, one `<section>` per block: hero, `#what-we-do`, facts, `#rooms`, `#gallery` (“Up close”), `#calendar`, `#tickets`, `#about` (Plan your visit), footer.
 - `css/tokens.css` — colours, gradients, font stack, and the scale unit `--u`. Start here for any colour or type change.
 - `css/base.css` — page basics, grid layouts, ticket card states, phone layout (≤860px).
-- `css/underwater.css` — light rays, caustics and particles over the teal gradient blocks.
+- `css/underwater.css` — light rays, caustics and particles over the teal gradient blocks and the footer.
 - `css/button.css` — the CTA button (`.btn`): look, hover growth, underwater light and pointer displacement.
 - `css/motion.css` — hero entrance, scroll reveals, hover details.
 - `js/motion.js` — scroll-linked effects (parallax, painting drift, panel lift/tilt, smooth wheel scroll).
-- `js/main.js` — entry point: pointer response of buttons and ticket cards, demo notice (`[data-demo]` links open `#demo-dialog`), demo newsletter form, starts the motion.
+- `js/main.js` — entry point: pointer response of buttons, ticket cards and the demo popup, demo notice (`[data-demo]` links open `#demo-dialog`; a click beside it closes it), demo newsletter form, starts the motion.
 - `.github/workflows/pages.yml` — publishes the site files to GitHub Pages on push to `main`. New top-level pages or folders must be added to its copy step.
 - `assets/images/` — paintings and logo.
 - `design/` — original concept mockups and the canvas prototypes the site was exported from. Reference only; not served.

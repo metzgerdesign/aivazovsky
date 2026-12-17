@@ -1,12 +1,17 @@
 /* Underwater light
-   Rays, caustics and drifting particles layered over the teal gradient blocks (.s2text) and the highlighted ticket card. Static under reduced motion. */
+   Rays, caustics and drifting particles layered over the teal gradient blocks (.s2text), the footer and the highlighted ticket card. Static under reduced motion. */
 
-.s2text{position:relative;overflow:hidden;isolation:isolate}
-.s2text>:not(.uw){position:relative;z-index:1}
+.s2text,.footer{position:relative;overflow:hidden;isolation:isolate}
+.s2text>:not(.uw),.footer>:not(.uw){position:relative;z-index:1}
 .uw,.uw>span{position:absolute;pointer-events:none;display:block}
 .uw{inset:0;overflow:hidden}
 .uw-rays{inset:-10% -30% 10% -30%;transform-origin:30% 0;background:repeating-linear-gradient(102deg,rgba(255,255,255,0) 0 5%,rgba(214,250,240,.13) 7%,rgba(255,255,255,0) 9.5% 13%);filter:blur(calc(7 * var(--u)));-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.45) 45%,transparent 85%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.45) 45%,transparent 85%);mix-blend-mode:screen}
 .uw-rays2{background:repeating-linear-gradient(97deg,rgba(255,255,255,0) 0 8%,rgba(200,245,235,.10) 10%,rgba(255,255,255,0) 12.5% 19%);opacity:.8}
+/* The footer is twice as wide as a panel: half-size steps keep its rays as narrow as the panels' */
+@media (min-width:861px){
+.footer .uw-rays{background:repeating-linear-gradient(102deg,rgba(255,255,255,0) 0 2.5%,rgba(214,250,240,.13) 3.5%,rgba(255,255,255,0) 4.75% 6.5%)}
+.footer .uw-rays2{background:repeating-linear-gradient(97deg,rgba(255,255,255,0) 0 4%,rgba(200,245,235,.10) 5%,rgba(255,255,255,0) 6.25% 9.5%)}
+}
 .uw-caus{inset:-20%;background:radial-gradient(ellipse 22% 9% at 30% 40%,rgba(225,255,248,.16),transparent 70%),radial-gradient(ellipse 16% 7% at 75% 65%,rgba(225,255,248,.12),transparent 70%),radial-gradient(ellipse 12% 6% at 55% 20%,rgba(225,255,248,.14),transparent 70%);background-size:calc(420 * var(--u)) calc(300 * var(--u));filter:blur(calc(3 * var(--u)));mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 .uw-snow{inset:0;background:radial-gradient(circle at 20% 30%,rgba(235,250,246,.5) 0 1px,transparent 1.7px),radial-gradient(circle at 70% 80%,rgba(235,250,246,.3) 0 1px,transparent 1.7px),radial-gradient(circle at 45% 10%,rgba(235,250,246,.42) 0 1px,transparent 1.7px);background-size:calc(173 * var(--u)) calc(211 * var(--u)),calc(97 * var(--u)) calc(139 * var(--u)),calc(251 * var(--u)) calc(181 * var(--u))}
 .uw-snow2{background:radial-gradient(circle at 60% 20%,rgba(235,250,246,.55) 0 1px,transparent 1.7px),radial-gradient(circle at 30% 60%,rgba(235,250,246,.25) 0 1px,transparent 1.7px),radial-gradient(circle at 85% 75%,rgba(235,250,246,.35) 0 1px,transparent 1.7px);background-size:calc(311 * var(--u)) calc(263 * var(--u)),calc(67 * var(--u)) calc(103 * var(--u)),calc(149 * var(--u)) calc(227 * var(--u));opacity:.7;filter:blur(.7px)}

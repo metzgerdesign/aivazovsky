@@ -24,8 +24,9 @@ a:hover{color:#184c59}
 .tier h3{margin:0;font-size:calc(22 * var(--u));line-height:calc(28 * var(--u))}
 .tier p{margin:calc(16 * var(--u)) 0 0;font-size:calc(17 * var(--u));line-height:calc(24.4 * var(--u))}
 .tier .tier-price{margin-top:calc(20 * var(--u));font-size:calc(40 * var(--u));line-height:calc(44 * var(--u));font-weight:700}
-.tier .buy{align-self:flex-start;display:inline-flex;align-items:center;gap:calc(10 * var(--u));margin:0 calc(32 * var(--u)) calc(32 * var(--u));font-size:calc(17 * var(--u));font-weight:700;color:var(--teal-deep)}
+.tier .buy{position:static;align-self:flex-start;display:inline-flex;align-items:center;gap:calc(10 * var(--u));margin:0 calc(32 * var(--u)) calc(32 * var(--u));font-size:calc(17 * var(--u));font-weight:700;color:var(--teal-deep)}
 .tier .buy svg{flex:none;display:block;width:calc(32 * var(--u));height:calc(14 * var(--u))}
+.tier .buy::after{content:"";position:absolute;inset:0} /* stretches the link over the whole card, so a click anywhere on it opens the popup; needs the link itself to stay position:static */
 /* The highlighted card (Standard) */
 .tier-on{background:var(--grad-ticket);color:var(--mist)}
 .tier-on .buy{color:var(--mist)}
@@ -39,15 +40,29 @@ a:hover{color:#184c59}
 
 /* Concept notices: this is a portfolio piece, nothing is sold or collected */
 .demo-note{margin:0;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));color:var(--teal-label)}
-.concept-note{margin:calc(8 * var(--u)) 0 0;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));color:var(--mist)}
-.demo-dialog{box-sizing:border-box;width:min(calc(480 * var(--u)),calc(100vw - 48px));padding:calc(40 * var(--u));border:0;background:var(--white);color:var(--ink)}
-.demo-dialog::backdrop{background:rgba(24,76,89,.6)}
-.demo-dialog h2{margin:0;font-size:calc(36 * var(--u));line-height:calc(40 * var(--u))}
+/* Footer: title and links on top, credit and concept note below; the note is as wide as the links above it */
+.footer{padding:calc(56 * var(--u)) calc(72 * var(--u)) calc(56 * var(--u)) calc(182 * var(--u));background:var(--grad-footer);color:var(--mist)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(32 * var(--u)) calc(48 * var(--u));align-items:center}
+.footer-title{font-size:calc(26 * var(--u));line-height:calc(32 * var(--u));font-weight:700}
+.footer .stop{color:var(--accent)}
+.footer-nav{display:flex;flex-wrap:wrap;gap:calc(32 * var(--u));font-size:calc(16 * var(--u))}
+.footer-nav a{color:var(--mist)}
+.footer-note{align-self:start;margin:0;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u))}
+.footer-concept{width:0;min-width:100%}
+/* The dialog itself is the teal veil over the whole window, so a click beside the card lands on it and closes it */
+.demo-dialog{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;padding:24px;border:0;z-index:100;background:rgba(24,76,89,.6);color:var(--ink)}
+.demo-dialog[open]{display:flex}
+.demo-slot{margin:auto;width:min(calc(720 * var(--u)),100%)}
+.demo-card{box-sizing:border-box;padding:calc(136 * var(--u)) calc(160 * var(--u)) calc(104 * var(--u));background:var(--white)}
+.demo-dialog::backdrop{background:none}
+.demo-dialog h2{margin:calc(-5 * var(--u)) 0 0;font-size:calc(36 * var(--u));line-height:calc(40 * var(--u))} /* trims the empty space above the capitals */
 .demo-dialog .stop{color:var(--accent)}
 .demo-dialog p{margin:calc(20 * var(--u)) 0 calc(32 * var(--u));font-size:calc(17 * var(--u));line-height:calc(24.4 * var(--u))}
 
 /* Phone layout: --u falls back to 1px and grids stack */
 @media (max-width:860px){
+.demo-card{padding:48px 40px 32px}
+.footer-grid{grid-template-columns:minmax(0,1fr);gap:24px}
 .nav a{background-position:left bottom !important;background-size:0 1px !important}
 .nav a:hover{background-size:100% 1px !important}
 #top{--u:1px !important}
