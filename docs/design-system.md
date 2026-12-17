@@ -23,7 +23,7 @@ Gradients: `--grad-deep` (165°, #7aa39b → #447376 → #1f525e) for the teal b
 Gelasio (Georgia fallback). Headings 36u/40u bold; hero title 40u/40u; facts 54u/60u; card titles 22–26u; body 17u/24.4u; labels 14u/20u with 1u letter spacing.
 
 ## Components
-- **Button:** 54u tall, 12u radius, `--grad-button`, white bold 17u. Within 120px of the pointer it starts to react: a faint underwater light and a slight displacement (40% of the hover strength at the edge). On hover or keyboard focus it grows (8%, full-width 4%) and fills with the underwater light over `--grad-deep`, like the teal blocks; on hover the label leans towards the pointer while the background slips the other way.
+- **Button:** 54u tall, 12u radius, `--grad-button`, white bold 17u. Within 120px of the pointer it starts to react: a faint underwater light and a slight displacement (40% of the hover strength at the edge). On hover or keyboard focus it grows (8%, full-width 4%), casts a soft blurred shadow and fills with the underwater light over `--grad-deep`, like the teal blocks; on hover the label leans towards the pointer while the background slips the other way.
 - **Harpoon link:** bold text + 32×14u teal harpoon SVG; the harpoon nudges right on hover.
 - **Room card:** white, 4:3 painting on top, label / title / text below; lifts and zooms on hover.
 - **Ticket card:** white, square corners; selected = `--grad-ticket` with light text and a harpoon “Buy ticket” link.
