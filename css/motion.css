@@ -23,10 +23,13 @@
 .lnk svg{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 .lnk:hover svg{transform:translateX(6px)}
 .nav a{transition:color .3s}
-.nav span{background:linear-gradient(#48abb0,#48abb0) left top/1px 0 no-repeat;transform-origin:50% 0;transition:background-size .5s cubic-bezier(.22,.61,.36,1),rotate .7s cubic-bezier(.22,.61,.36,1)}
+.nav span{background:linear-gradient(#48abb0,#48abb0) left top/1px 0 no-repeat;transition:background-size .5s cubic-bezier(.22,.61,.36,1),rotate .7s cubic-bezier(.22,.61,.36,1)}
 .nav a:hover span{background-size:1px 100%}
-/* Hero menu: with the pointer over it every label swings 45deg from its first letter, the hovered one 75deg */
+/* Hero menu: with the pointer over it every label turns 45deg around its centre, the hovered one 75deg.
+   ::before widens the still hover area to the left, where the turned labels reach out of the column */
 @media (hover:hover) and (min-width:861px){
+.nav a{position:relative}
+.nav a::before{content:"";position:absolute;inset:0 calc(-36 * var(--u)) 0 0}
 .nav:hover span,.nav:has(a:focus-visible) span{rotate:45deg}
 .nav a:hover span,.nav a:focus-visible span{rotate:75deg}
 }
