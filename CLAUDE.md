@@ -18,6 +18,7 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `assets/images/` — paintings and logo.
 - `design/` — original concept mockups and the canvas prototypes the site was exported from. Reference only; not served.
 - `docs/design-system.md` — the visual rules in prose.
+- `docs/image-credits.md` — which painting fills each image file, its source scan and export sizes. Update it when swapping images.
 
 ## How the layout works
 - The design is drawn on a 1375px-wide grid and scales with the viewport. Sizes are written as `calc(N * var(--u))` where N is the size in px at 1375 wide. Keep using that form for new sizes. `--u` never drops below 0.75px, and becomes 1px under 860px.
@@ -34,4 +35,4 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 - `overflow-x: clip` on `#top` and `overflow-x: hidden` on `body` stop lifted panels from causing sideways scroll. Keep them.
 - Parallax uses the `translate`/`rotate`/`scale` properties, not `transform`, so it composes with CSS animations. Don’t switch them to `transform`.
 - This is a portfolio concept: venue, dates, prices and events are fictional and the site says so. Nothing may look like a real sale or sign-up. Ask before inventing more content.
-- The paintings are public domain (Aivazovsky, 1817–1900) but the current files are crops from a screenshot; replace with high-resolution originals before launch (see README).
+- The paintings are public domain scans from Wikimedia Commons, one per slot. Attributions are unverified; see `docs/image-credits.md` before captioning them.

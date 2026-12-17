@@ -18,7 +18,7 @@ GitHub Pages, through `.github/workflows/pages.yml`: every push to `main` publis
 The canonical and Open Graph URLs in `index.html` assume https://metzgerdesign.github.io/aivazovsky/. Change them if the address changes.
 
 ## Next
-- [ ] Replace images with high-resolution scans of the paintings, one per slot, and a vector or high-res logo (`assets/images/`).
+- [ ] Replace the logo with a vector or high-res version (`assets/images/wave-logo.png`).
 - [ ] Check contrast of light text on the top of the selected ticket card (currently about 2.9:1).
 - [ ] Polish the phone layout, keyboard use and loading speed.
 - [ ] Move inline styles into classes.
