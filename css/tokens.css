@@ -7,6 +7,7 @@
 :root{
   /* colour */
   --ink:#2a2a2a;          /* body text */
+  --ink-soft:#4a5a5c;     /* secondary text: event descriptions */
   --white:#ffffff;
   --mist:#eff3f3;         /* light text on teal, section tint */
   --mint:#edf9f5;         /* hero panel, opening hours and venue */

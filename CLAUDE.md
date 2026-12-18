@@ -25,7 +25,7 @@ Static, single-page site for a (mock) exhibition of Ivan Aivazovsky’s marine p
 
 ## How the layout works
 - The design is drawn on a 1375px-wide grid and scales with the viewport. Sizes are written as `calc(N * var(--u))` where N is the size in px at 1375 wide. Keep using that form for new sizes. `--u` never drops below 0.75px, and becomes 1px under 860px.
-- Most styling is still inline `style=""` (exported from the prototype). When you touch a block, prefer moving its repeated inline styles into classes in `base.css` using tokens, rather than adding more inline styles.
+- The markup has no inline `style=""`: every block is styled by classes in `base.css` (grouped by block) using tokens. Keep it that way. The hero entrance timing (delays, `--z`, `--rx`, `--ry`) lives in `motion.css`.
 - Section side padding is `127u` (or `182u` for blocks aligned to the hero text). Headings are 36u/40u bold, body 17u/24.4u. Every heading ends with a full stop in `--accent`.
 
 ## Motion rules

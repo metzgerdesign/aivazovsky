@@ -13,6 +13,15 @@
 @keyframes inUp{from{opacity:0;transform:translateY(calc(28 * var(--u)))}}
 @keyframes inDown{from{opacity:0;transform:translateY(calc(-28 * var(--u)))}}
 @keyframes inFade{from{opacity:0}}
+/* Hero entrance order: when each part lands, how far it falls from (--z) and how it leans on the way (--rx, --ry) */
+.hero-tint{animation-delay:0s;--z:90px;--rx:6deg}
+.hero-ship{animation-delay:.15s;--ry:7deg}
+.hero-calm{animation-delay:.4s;--ry:-7deg}
+.hero-logo{animation-delay:.6s}
+.hero h1{animation-delay:.72s}
+.hero-lead{animation-delay:.86s;--z:120px}
+.hero-cta{animation-delay:1s;--z:140px}
+.navcol{animation-delay:1.3s}
 [data-shown].rv{animation:inUp .9s cubic-bezier(.22,.61,.36,1) both}
 [data-shown].st2{animation-delay:.14s}
 [data-shown].st3{animation-delay:.28s}
