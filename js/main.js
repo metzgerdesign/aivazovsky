@@ -1,5 +1,6 @@
 import { LandingMotion } from './motion.js';
 import { initWater } from './water.js';
+import { initParticles } from './particles.js';
 
 /* Newsletter form: demo only. It validates the address, then says plainly that nothing was sent. */
 function initNewsletter() {
@@ -137,4 +138,5 @@ initDemoLinks();
 initFocusScroll();
 initNewsletter();
 initWater();
+initParticles();
 new LandingMotion().start();
