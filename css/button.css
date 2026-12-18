@@ -2,10 +2,11 @@
    Markup: .btn > .btn-bg (gradient, with the .uw underwater layers inside) + .btn-label.
    As the pointer comes close, the teal blocks' underwater light starts to show and label and background slide slightly apart.
    On hover both reach full strength, the button grows and casts a soft shadow; keyboard focus does the same, without the sliding.
-   js/main.js sets --mx and --my (pointer position from the centre, -1 to 1) and --glow (light, 0 to 1) on the button. */
+   On hover the face (background, label, shadow) also turns in 3D towards the pointer; the button itself stays flat, so its hover area never moves.
+   js/main.js sets --mx and --my (pointer position from the centre, -1 to 1), --glow (light, 0 to 1) and --over (0 to 1 as the pointer enters) on the button. */
 
-.btn{--grow:1.08;position:relative;isolation:isolate;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:calc(169 * var(--u));height:calc(54 * var(--u));padding:0 calc(28 * var(--u));border:0;border-radius:calc(12 * var(--u));background:none;font:700 calc(17 * var(--u)) var(--font-serif);text-decoration:none;cursor:pointer}
-.btn-wide{--grow:1.04} /* full-width buttons grow less, so the added pixels look the same */
+.btn{--grow:1.08;--turn:8deg;position:relative;isolation:isolate;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:calc(169 * var(--u));height:calc(54 * var(--u));padding:0 calc(28 * var(--u));border:0;border-radius:calc(12 * var(--u));background:none;font:700 calc(17 * var(--u)) var(--font-serif);text-decoration:none;cursor:pointer}
+.btn-wide{--grow:1.04;--turn:4deg} /* full-width buttons grow and turn less, so the movement looks the same */
 /* Soft shadow on hover and focus. It sits on its own layer, so only its opacity has to animate. */
 .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 calc(14 * var(--u)) calc(32 * var(--u)) calc(-4 * var(--u)) rgba(16,52,61,.45);opacity:0;pointer-events:none}
 .btn:focus-visible::before{opacity:1}
@@ -38,6 +39,8 @@
 /* Label leans towards the pointer, background slips the other way. The easing is in js/main.js, so no transition here. */
 .btn-label{will-change:translate;translate:calc(var(--mx,0) * 8 * var(--u)) calc(var(--my,0) * 5 * var(--u))}
 .btn-bg,.btn::before{will-change:translate;translate:calc(var(--mx,0) * -4 * var(--u)) calc(var(--my,0) * -3 * var(--u))}
+/* 3D turn, up to --turn at the edges, only with the pointer on the button */
+.btn-bg,.btn-label,.btn::before{transform:perspective(calc(500 * var(--u))) rotateX(calc(var(--my,0) * var(--over,0) * -1 * var(--turn))) rotateY(calc(var(--mx,0) * var(--over,0) * var(--turn)))}
 @media (hover:hover){
 .btn:hover{scale:var(--grow)}
 .btn:hover .uw{opacity:var(--glow,1)}

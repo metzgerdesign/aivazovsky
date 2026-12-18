@@ -90,18 +90,18 @@ function initCardTilt() {
 }
 
 /* CTA buttons: react to the pointer as it comes close, fully once it is on the button. Eased values go to css/button.css:
-   --mx/--my slide label and background apart, --glow is the strength of the underwater light. Nothing runs under reduced motion. */
+   --mx/--my slide label and background apart, --glow is the strength of the underwater light, --over lets the 3D turn in on hover only. Nothing runs under reduced motion. */
 function initButtons() {
   const NEAR_PX = 120;     // how far from the button's edge it starts to react
   const NEAR_SHIFT = 0.4;  // displacement just outside the edge, as a share of the hover displacement
   const NEAR_GLOW = 0.4;   // light just outside the edge, as a share of the hover light
-  const EASE_MS = [110, 110, 160]; // x, y, glow: higher = slower, softer
+  const EASE_MS = [110, 110, 160, 130]; // x, y, glow, over: higher = slower, softer
   let pointer = null;
 
   const updates = Array.from(document.querySelectorAll('.btn')).map((btn) => {
-    const ease = easeVars(btn, ['--mx', '--my', '--glow'], EASE_MS, (pos) => btn.toggleAttribute('data-lit', pos[2] > 0));
+    const ease = easeVars(btn, ['--mx', '--my', '--glow', '--over'], EASE_MS, (pos) => btn.toggleAttribute('data-lit', pos[2] > 0));
     const aim = () => {
-      let shift = 0, glow = 0, x = 0, y = 0;
+      let shift = 0, glow = 0, over = 0, x = 0, y = 0;
       const r = btn.getBoundingClientRect();
       const modal = document.querySelector('dialog[open]');
       if (pointer && r.width && (!modal || modal.contains(btn))) {
@@ -110,11 +110,12 @@ function initButtons() {
         const near = t * t * (3 - 2 * t);
         shift = gap ? near * NEAR_SHIFT : 1;
         glow = gap ? near * NEAR_GLOW : 1;
+        over = gap ? 0 : 1;
         x = clampUnit((pointer.x - r.left) / r.width * 2 - 1);
         y = clampUnit((pointer.y - r.top) / r.height * 2 - 1);
       }
       if (btn.matches(':focus-visible')) glow = 1;
-      ease([x * shift, y * shift, glow]);
+      ease([x * shift, y * shift, glow, over]);
     };
     btn.addEventListener('focus', aim);
     btn.addEventListener('blur', aim);
